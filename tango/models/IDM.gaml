@@ -1,7 +1,7 @@
 /**
 * Name: IDM
 * Based on the internal empty template. 
-* Author: baptiste lesquoy
+* Author: Baptiste Lesquoy
 * Tags: 
 */
 

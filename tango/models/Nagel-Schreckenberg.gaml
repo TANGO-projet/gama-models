@@ -1,7 +1,7 @@
 /**
 * Name: NagelSchreckenberg
-* Description: GAMA implementation of the Nagel-Schreckenberg model for traffic jams simulation.
-* Author: baptiste lesquoy
+* Description: GAMA implementation of the Nagel-Schreckenberg model for traffic jams simulation. This model can disply multiple parallel lanes at once.
+* Author: Baptiste Lesquoy
 * Tags: Mobility, Driving, Cellular Automata
 */
 model NagelSchreckenberg
@@ -83,7 +83,7 @@ grid highway height:highway_lanes width:highway_width parallel:true{
 	}
 }
 
-experiment drive {
+experiment "Original Nagel-Schreckenberg model" {
 	
 	parameter "Number of lanes" var:highway_lanes;
 	parameter "Number of cells per lane" var:highway_width;
@@ -93,7 +93,7 @@ experiment drive {
 	float minimum_cycle_duration <- 0.5#s;
 	
 	output synchronized:true {
-		display main background:#black type:3d axes:false antialias:false{
+		display main  type:2d antialias:false {
 			grid highway;
 		}
 	}

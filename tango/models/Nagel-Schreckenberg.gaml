@@ -10,14 +10,16 @@ global torus:true {
 	
 	int max_velocity <- 5;
 	int highway_width <- 200;
-	int highway_lanes <- 10;
+	int highway_lanes <- 3;
 	float slow_down_proba <- 0.2 min:0.0 max:1.0;
 	int nb_cars <- 1 min:1 max:highway_width;
 	
 	init {
-		loop lane over:range(highway_lanes){
-			loop idx over:sample(range(highway_width), nb_cars, false) {
+		loop lane over:range(highway_lanes-1){
+			loop idx over:sample(range(highway_width-1), nb_cars, false) {
+				highway[idx, lane].isOccupied <- true;
 				highway[idx, lane].tmp_occupied <- true;
+				highway[idx, lane].color <- #red;
 			}			
 		}
 	}
@@ -31,7 +33,7 @@ global torus:true {
 	}
 }
 
-grid highway height:highway_lanes width:highway_width {
+grid highway height:highway_lanes width:highway_width parallel:true{
 	
 	// General grid parameters
 	bool isOccupied; // True if a car occupies this cell at a given cycle

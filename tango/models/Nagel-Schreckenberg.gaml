@@ -1,6 +1,6 @@
 /**
 * Name: NagelSchreckenberg
-* Description: GAMA implementation of the Nagel-Schreckenberg model for traffic jams creation.
+* Description: GAMA implementation of the Nagel-Schreckenberg model for traffic jams simulation.
 * Author: baptiste lesquoy
 * Tags: Mobility, Driving, Cellular Automata
 */
@@ -9,17 +9,18 @@ model NagelSchreckenberg
 global torus:true {
 	
 	int max_velocity <- 5;
-	int highway_width <- 200;
-	int highway_lanes <- 3;
-	float slow_down_proba <- 0.2 min:0.0 max:1.0;
-	int nb_cars <- 1 min:1 max:highway_width;
+	int highway_width <- 100;
+	int highway_lanes <- 1;
+	float slow_down_proba <- 0.3 min:0.0 max:1.0;
+	float car_density <- 0.35 min:0.0 max:1.0;
 	
 	init {
 		loop lane over:range(highway_lanes-1){
-			loop idx over:sample(range(highway_width-1), nb_cars, false) {
+			loop idx over:sample(range(highway_width-1),int(car_density*highway_width), false
+			) {
 				highway[idx, lane].isOccupied <- true;
 				highway[idx, lane].tmp_occupied <- true;
-				highway[idx, lane].color <- #red;
+				highway[idx, lane].color <- #black;
 			}			
 		}
 	}
@@ -78,7 +79,7 @@ grid highway height:highway_lanes width:highway_width parallel:true{
 	}
 	
 	rgb getColor(){
-		return isOccupied ? #red : #white;
+		return isOccupied ? #black : #white;
 	}
 }
 
@@ -87,12 +88,13 @@ experiment drive {
 	parameter "Number of lanes" var:highway_lanes;
 	parameter "Number of cells per lane" var:highway_width;
 	parameter "Probability of slowing down" var: slow_down_proba;
-	parameter "Number of cars per lane" var:nb_cars;
+	parameter "Car density" var:car_density;
 	parameter "Maximum velocity" var: max_velocity;
+	float minimum_cycle_duration <- 0.5#s;
 	
-	output{
+	output synchronized:true {
 		display main background:#black type:3d axes:false antialias:false{
-			grid highway border:#black;
+			grid highway;
 		}
 	}
 }

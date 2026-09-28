@@ -16,12 +16,11 @@ global torus:true {
 	
 	init {
 		loop lane over:range(highway_lanes-1){
-			loop idx over:sample(range(highway_width-1),int(car_density*highway_width), false
-			) {
+			loop idx over:sample(range(highway_width-1),int(car_density*highway_width), false) {
 				highway[idx, lane].isOccupied <- true;
 				highway[idx, lane].tmp_occupied <- true;
 				highway[idx, lane].color <- #black;
-			}			
+			}
 		}
 	}
 	
